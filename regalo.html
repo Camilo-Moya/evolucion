@@ -34,7 +34,7 @@
     button:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
     a:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
     ::selection { background: #347ac577; color: #fff; }
-    .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
+    .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; transition: none !important; }
 
     .experience-controls { position: fixed; top: 10px; right: 12px; z-index: 40; display: flex; gap: 6px; }
     .experience-controls button, .experience-controls a { display: grid; place-items: center; width: 34px; height: 34px; padding: 7px; color: #e1edff; background: #07162ee8; border: 1px solid #7cc0ff70; border-radius: 50%; cursor: pointer; }
@@ -275,6 +275,7 @@
 
     .hero-line-1 {
       font-size: clamp(18px, 1.8vw, 28px);
+      letter-spacing: .01em;
       color: #d3e6ff;
       background: none;
     }
@@ -1608,7 +1609,6 @@
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           buildGarland();
-          syncMotion();
         }, 120);
       }
 
@@ -1618,6 +1618,7 @@
       window.addEventListener('load', buildGarland);
 
       buildGarland();
+      syncMotion();
     })();
   </script>
 </body>
