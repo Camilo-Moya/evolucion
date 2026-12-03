@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#081b44" />
+  <meta name="description" content="De SIDPA a DAREC: una nueva etapa para la Dirección de Protección y Asistencia. Un regalo del equipo de Soporte de Sistemas." />
+  <title>DAREC · Una nueva etapa</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-dark: #020612;
+      --gold: #f7c948;
+      --gold-light: #ffe7a3;
+      --blue-star: #7cc0ff;
+      --blue-light: #cfe8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    *::before, *::after { box-sizing: border-box; }
+    .hidden { display: none !important; }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+    a:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+    ::selection { background: #347ac577; color: #fff; }
+    .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }
+
+    .experience-controls { position: fixed; top: 10px; right: 12px; z-index: 40; display: flex; gap: 6px; }
+    .experience-controls button, .experience-controls a { display: grid; place-items: center; width: 34px; height: 34px; padding: 7px; color: #e1edff; background: #07162ee8; border: 1px solid #7cc0ff70; border-radius: 50%; cursor: pointer; }
+    .experience-controls svg { width: 18px; height: 18px; }
+    .experience-controls button:hover, .experience-controls a:hover { color: var(--gold-light); border-color: var(--gold); }
+    .experience-controls button:disabled { opacity: .6; cursor: default; }
+    .tech-circuit { position: fixed; inset: 0; width: 100%; height: 100%; color: #7cc0ff; opacity: .13; pointer-events: none; }
+    .circuit-flow { stroke-dasharray: 6 18; animation: circuit-flow 18s linear infinite; }
+    @keyframes circuit-flow { to { stroke-dashoffset: -240; } }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Fondo azul marino profundo espacial con resplandor azul detrás del diagrama */
+    .ambient-bg {
+      background:
+        radial-gradient(circle at 73% 50%, rgba(18, 56, 128, 0.55) 0%, rgba(8, 27, 68, 0.85) 34%, #030a1c 66%, #020612 100%);
+    }
+
+    /* Canvas de nieve cayendo y estrellas titilantes */
+    #festive-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       GUIRNALDA SUPERIOR DE LUCES NAVIDEÑAS (ESCRITORIO Y MÓVIL)
+       ============================================================ */
+    .garland-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 92px;
+      pointer-events: none;
+      z-index: 30;
+      overflow: visible;
+    }
+
+    .garland-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .garland-bulb-group {
+      animation: garlandTwinkle var(--bulb-dur, 2.4s) ease-in-out var(--bulb-delay, 0s) infinite;
+      will-change: opacity, filter;
+    }
+
+    @keyframes garlandTwinkle {
+      0%, 100% {
+        opacity: 0.62;
+        filter: brightness(0.88);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.35);
+      }
+    }
+
+    /* ============================================================
+       COPOS DE NIEVE CRISTALINOS SVG GIRANDO EN EL FONDO
+       ============================================================ */
+    .bg-snowflake {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.14;
+      color: #cfe8ff;
+      animation: snowflakeSpin var(--spin-dur, 40s) linear infinite;
+    }
+
+    .bg-snowflake.reverse {
+      animation-direction: reverse;
+    }
+
+    @keyframes snowflakeSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ============================================================
+       LAYOUT PRINCIPAL AJUSTADO AL 100% DEL VIEWPORT SIN SCROLL
+       ============================================================ */
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 100vw;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(52px, 7svh, 78px) clamp(18px, 3vw, 64px) 12px;
+      overflow: hidden;
+    }
+
+    .main-content {
+      flex: 1 1 0%;
+      min-height: 0;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(20px, 3vw, 48px);
+    }
+
+    .left-col {
+      flex: 1 1 32%;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .footer {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-top: clamp(4px, 1vh, 10px);
+    }
+    .footer-copy { margin: 0; color: #c1d3eb; font-size: 14px; line-height: 1.5; }
+    .footer-copy span { display: block; color: var(--gold-light); font-size: 12px; margin-top: 3px; }
+
+    /* ============================================================
+       COLUMNA IZQUIERDA: ENCABEZADO, TÍTULO Y PROGRESO
+       ============================================================ */
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 0.8vw, 12px);
+      margin-bottom: clamp(10px, 1.8vh, 18px);
+    }
+
+    .eyebrow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #f7c948;
+      box-shadow:
+        0 0 8px #ffe7a3,
+        0 0 18px rgba(247, 201, 72, 0.9);
+      display: inline-block;
+      flex-shrink: 0;
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        opacity: 0.72;
+        transform: scale(0.92);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    .eyebrow-text {
+      color: #f7c948;
+      text-shadow: 0 0 16px rgba(247, 201, 72, 0.55);
+      font: 800 14px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: .22em;
+    }
+
+    .gold-brand {
+      color: #f7c948;
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(247, 201, 72, 0.45);
+    }
+
+    /* La evolución es el anuncio; DAREC es el protagonista. */
+    .hero-title {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      font: 800 clamp(72px, 7vw, 118px)/1.08 'Plus Jakarta Sans', sans-serif;
+      margin: 0 0 22px;
+      text-wrap: balance;
+      gap: 6px;
+      animation: reveal-copy .9s .12s both;
+    }
+
+    .hero-line {
+      display: inline-block;
+      background-image: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #ffffff 34%,
+        #3b82f6 44%,
+        #7ec2ff 50%,
+        #3b82f6 56%,
+        #ffffff 66%,
+        #ffffff 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      will-change: background-position;
+    }
+
+    .hero-line-1 {
+      font-size: clamp(18px, 1.8vw, 28px);
+      color: #d3e6ff;
+      background: none;
+    }
+
+    .hero-line-2 {
+      letter-spacing: -.055em;
+      filter: drop-shadow(0 0 24px #65b5ff60);
+      animation: sweepLine2 4.2s linear infinite;
+    }
+
+    .hero-eyebrow { animation: reveal-copy .7s both; }
+    .hero-subtitle { animation: reveal-copy .9s .3s backwards; }
+    .progress-wrapper { animation: reveal-copy .9s .5s backwards; }
+    @keyframes reveal-copy { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes core-arrive { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+    @keyframes reveal-wave { from { opacity: .7; transform: translate(-50%, -50%) scale(.12); } to { opacity: 0; transform: translate(-50%, -50%) scale(1.3); } }
+    @keyframes module-arrive { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+    @keyframes module-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+    @keyframes sweepLine2 {
+      0%, 40% {
+        background-position: 100% 0%;
+      }
+      86%, 100% {
+        background-position: 0% 0%;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 1.55vw, 24px);
+      line-height: 1.55;
+      color: #dce8f8;
+      width: 100%;
+      max-width: 580px;
+      margin: 0 0 clamp(14px, 3vh, 34px) 0;
+      font-weight: 400;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    .hero-subtitle strong { color: #fff; font-weight: 600; }
+
+    .progress-wrapper {
+      width: 100%;
+      max-width: 550px;
+      min-width: 0;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #c2dcff;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .progress-percent {
+      flex-shrink: 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: #f7c948;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 10px rgba(247, 201, 72, 0.5);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #118a3b 0%, #22c55e 58%, #86efac 100%);
+      box-shadow:
+        0 0 14px rgba(34, 197, 94, 0.8),
+        0 0 26px rgba(134, 239, 172, 0.45);
+      transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 16px;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at right center, #ffffff 0%, rgba(134, 239, 172, 0.7) 60%, transparent 100%);
+      box-shadow: 0 0 12px #ffffff;
+    }
+
+    .progress-fill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 100%
+      );
+      width: 45%;
+      transform: translateX(-120%);
+      animation: barSheen 2.6s ease-in-out infinite;
+    }
+
+    @keyframes barSheen {
+      0% {
+        transform: translateX(-120%);
+      }
+      100% {
+        transform: translateX(320%);
+      }
+    }
+
+    /* ============================================================
+       SISTEMA ORBITAL DAREC
+       ============================================================ */
+    .right-col {
+      position: relative;
+      flex: 1 1 68%;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      gap: 12px;
+    }
+
+    .orbital-stage {
+      position: relative;
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 1080px;
+      height: min(60svh, 640px);
+    }
+
+    .orbital-stage::before {
+      content: '';
+      opacity: 0;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 85%;
+      aspect-ratio: 1;
+      border: 1px solid #a9dcff;
+      border-radius: 50%;
+      box-shadow: 0 0 35px #7cc0ff50, inset 0 0 35px #7cc0ff30;
+      pointer-events: none;
+      animation: reveal-wave 1.8s .15s both;
+    }
+
+    .orbital-aura {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 85%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(59, 130, 246, 0.34) 0%,
+        rgba(29, 78, 216, 0.14) 44%,
+        rgba(2, 6, 18, 0) 74%
+      );
+      pointer-events: none;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    .orbit-ring-1 {
+      width: 42%;
+      height: 42%;
+      border: 1.5px dashed rgba(147, 197, 253, 0.28);
+    }
+
+    .orbit-ring-2 {
+      width: 64%;
+      height: 64%;
+      border: 1px dashed rgba(147, 197, 253, 0.2);
+    }
+
+    .orbit-ring-3 {
+      width: 82%;
+      height: 82%;
+      border: 1px dotted rgba(147, 197, 253, 0.18);
+    }
+    .orbit-ring { aspect-ratio: auto; }
+    .orbit-ring::after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #cfe8ff; box-shadow: 0 0 12px #7cc0ff; offset-path: ellipse(50% 50% at 50% 50%); offset-rotate: 0deg; animation: data-orbit 14s linear infinite; }
+    .orbit-ring-2::after { animation-duration: 22s; animation-direction: reverse; background: var(--gold-light); }
+    .orbit-ring-3::after { animation-duration: 32s; }
+    .is-orbiting .orbit-ring-3 { width: var(--orbit-width); height: var(--orbit-height); }
+    .orbital-stage.is-orbiting .orbit-node { left: 50%; top: 50%; }
+    @keyframes data-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+    /* Núcleo Central DAREC */
+    .core-planet {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(124px, 10.5vw, 178px);
+      aspect-ratio: 1;
+      border-radius: 9999px;
+      border: 2.5px solid rgba(126, 194, 255, 0.95);
+      background: radial-gradient(circle at 50% 38%, rgba(20, 58, 128, 0.72) 0%, rgba(6, 20, 48, 0.98) 76%);
+      box-shadow:
+        0 0 24px rgba(96, 165, 250, 0.8),
+        0 0 54px rgba(59, 130, 246, 0.45),
+        inset 0 0 24px rgba(96, 165, 250, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      animation: coreGlowPulse 4.2s ease-in-out infinite;
+    }
+
+    .core-planet-inner {
+      width: 82%;
+      height: 82%;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      background: radial-gradient(circle at 50% 35%, #0c2758 0%, #051430 80%);
+      box-shadow: inset 0 0 20px rgba(30, 64, 175, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: core-arrive 1.1s .1s backwards;
+    }
+    .core-name { font: 800 clamp(26px, 2.3vw, 38px) 'Plus Jakarta Sans', sans-serif; letter-spacing: .02em; text-shadow: 0 0 16px #bde1ff70; }
+    .core-hat { position: absolute; top: -4px; right: 0; width: 42px; height: 30px; background: linear-gradient(120deg, #f56968, #a41f3d); border-radius: 85% 12% 0 0; transform: rotate(25deg); filter: drop-shadow(0 3px 4px #02061280); }
+    .core-hat::before { content: ''; position: absolute; bottom: -3px; left: -3px; width: calc(100% + 6px); height: 9px; border-radius: 6px; background: #fff4df; }
+    .core-hat::after { content: ''; position: absolute; right: -5px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: #fff4df; }
+
+    .core-planet-arc {
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 2.5px solid transparent;
+      border-top-color: #ffffff;
+      border-right-color: rgba(147, 197, 253, 0.75);
+      filter: drop-shadow(0 0 8px rgba(191, 219, 254, 0.95));
+      animation: coreArcSpin 8.5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes coreArcSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes coreGlowPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 22px rgba(96, 165, 250, 0.78),
+          0 0 48px rgba(59, 130, 246, 0.42),
+          inset 0 0 24px rgba(96, 165, 250, 0.32);
+      }
+      50% {
+        box-shadow:
+          0 0 32px rgba(147, 197, 253, 0.95),
+          0 0 66px rgba(59, 130, 246, 0.62),
+          inset 0 0 30px rgba(147, 197, 253, 0.5);
+      }
+    }
+
+    /* ============================================================
+       9 NODOS ORBITALES Y ESTRELLAS TITILANTES CON DESTELLOS
+       ============================================================ */
+    .orbit-node {
+      position: absolute;
+      width: max-content;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+      cursor: pointer;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      border-radius: 999px;
+    }
+    .orbit-node[data-module="Asistencia Integral"] { left: 50%; top: 8%; }
+    .orbit-node[data-module="Casos"] { left: 80%; top: 23%; }
+    .orbit-node[data-module="Operaciones"] { left: 84%; top: 48%; }
+    .orbit-node[data-module="Jurídica"] { left: 82%; top: 73%; }
+    .orbit-node[data-module="Gestión Documental"] { left: 68%; top: 92%; }
+    .orbit-node[data-module="Evaluaciones"] { left: 32%; top: 92%; }
+    .orbit-node[data-module="Gastos Reservados"] { left: 21%; top: 73%; }
+    .orbit-node[data-module="Administrativa"] { left: 16%; top: 48%; }
+    .orbit-node[data-module="Gerencial"] { left: 25%; top: 23%; }
+
+    .orbit-node.is-vertical {
+      flex-direction: row;
+    }
+    .orbit-node .star-dot { position: absolute; left: calc(50% - 5px); top: calc(100% + 7px); pointer-events: none; }
+
+    .node-pill {
+      background: rgba(10, 22, 48, 0.86);
+      border: 1px solid rgba(93, 142, 214, 0.48);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      white-space: nowrap;
+      min-width: 0;
+      border-radius: 9999px;
+      padding: 11px 12px;
+      font-size: clamp(16px, 1.05vw, 20px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 16px rgba(2, 8, 23, 0.6);
+      transition: border-color .25s, background .25s, box-shadow .25s, transform .25s;
+      animation: module-arrive .85s calc(.45s + var(--module-order, 0) * 65ms) backwards;
+    }
+    .node-pill wbr { display: none; }
+
+    .orbit-node:hover .node-pill,
+    .orbit-node:focus-visible .node-pill,
+    .orbit-node.active .node-pill {
+      border-color: rgba(147, 197, 253, 0.95);
+      background: rgba(18, 46, 98, 0.96);
+      color: #ffffff;
+      box-shadow:
+        0 0 18px rgba(96, 165, 250, 0.5),
+        0 4px 20px rgba(2, 8, 23, 0.75);
+      transform: scale(1.05);
+    }
+    .orbit-node.active .node-pill { border-color: var(--gold); box-shadow: 0 0 20px #f7c94835; }
+    .orbital-stage.is-orbiting .node-pill { transform: none; }
+    .orbital-stage:has(.active) .core-name { color: var(--gold-light); }
+    @media (hover: hover) {
+      .orbital-stage:hover .orbit-node { animation-play-state: paused; }
+    }
+    .module-detail { width: min(100%, 620px); min-height: 84px; border: 1px solid #7cc0ff40; border-radius: 14px; padding: 12px 16px; background: #0a1838c9; box-shadow: 0 10px 30px #02061240; }
+    .module-detail h2 { margin: 0 0 5px; font-size: 17px; color: var(--gold-light); }
+    .module-detail p { margin: 0; color: #d6e5f8; font-size: 15px; line-height: 1.5; }
+
+    .star-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      animation-duration: var(--twinkle-duration, 2.4s);
+      animation-delay: var(--twinkle-delay, 0s);
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+
+    .star-dot.gold {
+      background: radial-gradient(circle, #fff8dc 0%, #ffe7a3 45%, #f7c948 100%);
+      animation-name: twinkleGold;
+    }
+
+    .star-dot.blue {
+      background: radial-gradient(circle, #ffffff 0%, #cfe8ff 45%, #7cc0ff 100%);
+      animation-name: twinkleBlue;
+    }
+
+    .star-dot::before,
+    .star-dot::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: starFlare var(--twinkle-duration, 2.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+    }
+
+    .star-dot.gold::before {
+      width: 28px;
+      height: 1.6px;
+      background: linear-gradient(90deg, transparent, #ffe7a3, transparent);
+    }
+
+    .star-dot.gold::after {
+      width: 1.6px;
+      height: 28px;
+      background: linear-gradient(180deg, transparent, #ffe7a3, transparent);
+    }
+
+    .star-dot.blue::before {
+      width: 28px;
+      height: 1.6px;
+      background: linear-gradient(90deg, transparent, #cfe8ff, transparent);
+    }
+
+    .star-dot.blue::after {
+      width: 1.6px;
+      height: 28px;
+      background: linear-gradient(180deg, transparent, #cfe8ff, transparent);
+    }
+
+    @keyframes twinkleGold {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.8);
+        box-shadow:
+          0 0 6px rgba(247, 201, 72, 0.7),
+          0 0 12px rgba(247, 201, 72, 0.35);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.32);
+        box-shadow:
+          0 0 12px #fff8dc,
+          0 0 24px rgba(247, 201, 72, 0.95),
+          0 0 38px rgba(247, 201, 72, 0.55);
+      }
+    }
+
+    @keyframes twinkleBlue {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.8);
+        box-shadow:
+          0 0 6px rgba(124, 192, 255, 0.7),
+          0 0 12px rgba(59, 130, 246, 0.35);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.32);
+        box-shadow:
+          0 0 12px #ffffff,
+          0 0 24px rgba(124, 192, 255, 0.95),
+          0 0 38px rgba(59, 130, 246, 0.6);
+      }
+    }
+
+    @keyframes starFlare {
+      0%, 100% {
+        opacity: 0.12;
+        transform: translate(-50%, -50%) scale(0.38);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.25);
+      }
+    }
+
+    /* ============================================================
+       TARJETA BLANCA DEL LOGO OFICIAL DE LA FISCALÍA
+       ============================================================ */
+    .fiscalia-badge {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 6px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.52),
+        0 0 18px rgba(147, 197, 253, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fiscalia-badge:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(247, 201, 72, 0.28);
+    }
+
+    .fiscalia-logo {
+      height: clamp(42px, 7svh, 66px);
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ============================================================
+       ADAPTACIÓN COMPACTA PARA MÓVILES Y TABLETS VERTICALES
+       ============================================================ */
+    @media (max-width: 1199px), (max-height: 650px) {
+      .left-col { flex-basis: 43%; }
+      .hero-title { font-size: clamp(38px, 5vw, 60px); }
+      .hero-line-2 { font-size: 1.45em; }
+      .hero-subtitle { font-size: 18px; }
+      .right-col { flex-basis: 57%; gap: 10px; }
+      .orbital-stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; height: auto; max-width: 620px; aspect-ratio: auto; align-content: center; }
+      .orbital-stage::before { display: none; }
+      .orbital-aura, .orbit-ring { display: none; }
+      .core-planet { position: relative; left: auto; top: auto; transform: none; grid-column: 1 / -1; justify-self: center; width: 96px; margin-bottom: 6px; }
+      .core-name { font-size: 21px; }
+      .orbit-node, .orbit-node.is-vertical { position: static; transform: none; min-width: 0; width: 100%; display: flex; flex-direction: row; animation: module-drift 5s calc(var(--module-order, 0) * -.4s) ease-in-out infinite; }
+      .orbital-stage:focus-within .orbit-node, .orbital-stage:has(.active) .orbit-node { animation-play-state: paused; }
+      .node-pill wbr { display: inline; }
+      .orbit-node .star-dot { display: none; }
+      .node-pill { display: grid; place-items: center; width: 100%; min-height: 54px; padding: 8px; border-radius: 12px; font-size: 16px; white-space: normal; }
+      .orbit-node:hover .node-pill, .orbit-node.active .node-pill { transform: none; }
+    }
+
+    @media (max-width: 760px), (max-width: 900px) and (orientation: portrait) {
+      .garland-wrapper { height: 64px; }
+      .page-wrapper { padding: 50px 14px 8px; }
+      .main-content { flex-direction: column; align-items: stretch; gap: 12px; }
+      .left-col { flex: 0 0 auto; align-items: center; text-align: center; }
+      .hero-eyebrow { margin-bottom: 8px; }
+      .eyebrow-text { font-size: 12px; }
+      .hero-title { align-items: center; font-size: clamp(36px, 11vw, 56px); margin-bottom: 10px; }
+      .hero-line-1 { font-size: clamp(16px, 4.7vw, 24px); }
+      .hero-subtitle { font-size: 16px; line-height: 1.5; margin-bottom: 10px; }
+      .progress-wrapper { max-width: 550px; }
+      .progress-label { font-size: 11px; }
+      .progress-percent { font-size: 21px; }
+      .progress-track { height: 10px; }
+      .right-col { flex: 1 1 auto; height: auto; gap: 8px; }
+      .orbital-stage { gap: 6px; }
+      .core-planet { width: 96px; height: 44px; aspect-ratio: auto; border-radius: 30px; margin-bottom: 0; }
+      .core-planet-inner { border-radius: 30px; }
+      .core-planet-arc { display: none; }
+      .core-hat { width: 28px; height: 20px; top: -9px; right: 3px; }
+      .core-name { font-size: 21px; }
+      .node-pill { min-height: 46px; font-size: clamp(12px, 4vw, 16px); padding: 5px; }
+      .module-detail { min-height: 84px; padding: 8px 12px; text-align: center; }
+      .module-detail h2 { font-size: 16px; margin-bottom: 4px; }
+      .module-detail p { font-size: 14px; line-height: 1.4; }
+      .fiscalia-logo { height: 42px; }
+      .footer { gap: 12px; padding-top: 6px; }
+      .footer-copy { font-size: 12px; }
+      .footer-copy span { font-size: 11px; }
+    }
+
+    @media (max-height: 650px) {
+      .page-wrapper { padding-top: 42px; padding-bottom: 6px; }
+      .hero-eyebrow { margin-bottom: 4px; }
+      .eyebrow-text { font-size: 11px; }
+      .hero-title { font-size: clamp(30px, 8.8vw, 34px); margin-bottom: 8px; }
+      .hero-line-1 { font-size: 16px; }
+      .hero-line-2 { font-size: 1.4em; }
+      .hero-subtitle { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+      .main-content { gap: 8px; }
+      .progress-label { font-size: 10px; }
+      .progress-percent { font-size: 20px; }
+      .progress-track { height: 8px; }
+      .orbital-stage { gap: 6px; }
+      .core-planet { width: 84px; height: 36px; aspect-ratio: auto; border-radius: 24px; margin: 0; }
+      .core-planet-inner { border-radius: 24px; }
+      .core-planet-arc { display: none; }
+      .core-name { font-size: 18px; }
+      .node-pill { min-height: 44px; }
+      .module-detail { min-height: 72px; padding: 6px 10px; }
+      .module-detail h2 { font-size: 14px; }
+      .module-detail p { font-size: 12px; line-height: 1.4; }
+      .fiscalia-logo { height: 30px; }
+      .fiscalia-badge { padding: 4px 6px; }
+      .footer-copy { font-size: 11px; }
+      .footer-copy span { font-size: 10px; }
+      .garland-wrapper { height: 52px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      .page-wrapper { padding: 34px 12px 6px; }
+      .main-content { flex-direction: row; align-items: center; gap: 16px; }
+      .left-col { flex: 0 0 40%; align-items: flex-start; text-align: left; }
+      .hero-title { align-items: flex-start; font-size: 28px; }
+      .hero-line-1 { font-size: 14px; }
+      .hero-subtitle { font-size: 13px; }
+      .progress-label { font-size: 9px; letter-spacing: .03em; }
+      .right-col { flex: 1 1 60%; gap: 6px; }
+      .orbital-stage { gap: 4px; }
+      .core-planet { width: 84px; height: 32px; aspect-ratio: auto; border-radius: 20px; }
+      .core-planet-inner { border-radius: 20px; }
+      .core-planet-arc { display: none; }
+      .core-name { font-size: 18px; }
+      .node-pill { min-height: 38px; font-size: 12px; padding: 4px; }
+      .module-detail { padding: 5px 8px; min-height: 64px; }
+      .module-detail h2 { font-size: 13px; }
+      .module-detail p { font-size: 11px; }
+      .footer { padding-top: 4px; }
+      .garland-wrapper { height: 42px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .hero-line { background: none; color: #fff; }
+      .hero-line-1 { color: #d3e6ff; }
+      .hero-line-2 { color: var(--gold-light); }
+    }
+  </style>
+</head>
+<body class="ambient-bg">
+  <nav class="experience-controls" aria-label="Controles de la sorpresa">
+    <button id="motion-toggle" type="button" aria-label="Pausar animaciones" aria-pressed="false" title="Pausar animaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+    </button>
+    <a href="index.html" aria-label="Volver a abrir el regalo" title="Volver a abrir el regalo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6" /></svg>
+    </a>
+  </nav>
+  <svg class="tech-circuit" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M0 620h100l40-40h100l50-50h80M0 660h120l40-40h100l50-50h60M1200 160h-120l-40 40h-100l-50 50h-80M1200 120h-140l-40 40H920l-50 50h-60" />
+    <path class="circuit-flow" stroke="#ffe7a3" d="M0 620h100l40-40h100l50-50h80M1200 160h-120l-40 40h-100l-50 50h-80" />
+    <g transform="translate(375 550)">
+      <rect x="-18" y="-18" width="36" height="36" rx="6" /><rect x="-9" y="-9" width="18" height="18" rx="2" />
+      <path d="M-10-28v10M0-28v10M10-28v10M-10 18v10M0 18v10M10 18v10M-28-10h10M-28 0h10M-28 10h10M18-10h10M18 0h10M18 10h10" />
+    </g>
+    <g transform="translate(810 230)">
+      <rect x="-24" y="-18" width="48" height="32" rx="4" /><path d="M-30 22h60M-8 14v8M8 14v8M-10-3l-5 5 5 5M10-3l5 5-5 5M3-6l-6 16" />
+      <path stroke="#ffe7a3" d="m-4-24 4-10 4 10m-8 0h8" />
+    </g>
+    <circle cx="100" cy="620" r="4" /><circle cx="1080" cy="160" r="4" /><circle cx="240" cy="580" r="4" /><circle cx="940" cy="200" r="4" />
+  </svg>
+  <!-- Guirnalda superior de luces navideñas grandes y proyectadas (generada dinámicamente) -->
+  <div class="garland-wrapper" aria-hidden="true">
+    <svg id="garland-svg" class="garland-svg"></svg>
+  </div>
+
+  <!-- 5 Copos de nieve cristalinos SVG girando lentamente en el fondo -->
+  <svg class="bg-snowflake" style="top: 15%; left: 53%; width: 54px; height: 54px; --spin-dur: 42s;" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <g transform="translate(32,32)">
+      <line x1="0" y1="-26" x2="0" y2="26" />
+      <line x1="-22.5" y1="-13" x2="22.5" y2="13" />
+      <line x1="-22.5" y1="13" x2="22.5" y2="-13" />
+      <path d="M-5,-20 L0,-15 L5,-20 M-5,20 L0,15 L5,20" />
+      <path d="M-19,-6 L-13,-7.5 L-14,-14 M19,6 L13,7.5 L14,14" />
+      <path d="M-14,14 L-13,7.5 L-19,6 M14,-14 L13,-7.5 L19,-6" />
+    </g>
+  </svg>
+
+  <svg class="bg-snowflake reverse" style="bottom: 18%; left: 48%; width: 66px; height: 66px; --spin-dur: 54s;" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <g transform="translate(32,32)">
+      <line x1="0" y1="-26" x2="0" y2="26" />
+      <line x1="-22.5" y1="-13" x2="22.5" y2="13" />
+      <line x1="-22.5" y1="13" x2="22.5" y2="-13" />
+      <path d="M-5,-20 L0,-15 L5,-20 M-5,20 L0,15 L5,20" />
+      <path d="M-19,-6 L-13,-7.5 L-14,-14 M19,6 L13,7.5 L14,14" />
+      <path d="M-14,14 L-13,7.5 L-19,6 M14,-14 L13,-7.5 L19,-6" />
+    </g>
+  </svg>
+
+  <svg class="bg-snowflake" style="top: 32%; right: 3%; width: 46px; height: 46px; --spin-dur: 34s;" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <g transform="translate(32,32)">
+      <line x1="0" y1="-26" x2="0" y2="26" />
+      <line x1="-22.5" y1="-13" x2="22.5" y2="13" />
+      <line x1="-22.5" y1="13" x2="22.5" y2="-13" />
+      <path d="M-5,-20 L0,-15 L5,-20 M-5,20 L0,15 L5,20" />
+      <path d="M-19,-6 L-13,-7.5 L-14,-14 M19,6 L13,7.5 L14,14" />
+      <path d="M-14,14 L-13,7.5 L-19,6 M14,-14 L13,-7.5 L19,-6" />
+    </g>
+  </svg>
+
+  <svg class="bg-snowflake reverse" style="top: 22%; left: 6%; width: 38px; height: 38px; --spin-dur: 46s;" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <g transform="translate(32,32)">
+      <line x1="0" y1="-26" x2="0" y2="26" />
+      <line x1="-22.5" y1="-13" x2="22.5" y2="13" />
+      <line x1="-22.5" y1="13" x2="22.5" y2="-13" />
+      <path d="M-5,-20 L0,-15 L5,-20 M-5,20 L0,15 L5,20" />
+      <path d="M-19,-6 L-13,-7.5 L-14,-14 M19,6 L13,7.5 L14,14" />
+      <path d="M-14,14 L-13,7.5 L-19,6 M14,-14 L13,-7.5 L19,-6" />
+    </g>
+  </svg>
+
+  <svg class="bg-snowflake" style="bottom: 12%; right: 24%; width: 42px; height: 42px; --spin-dur: 50s;" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+    <g transform="translate(32,32)">
+      <line x1="0" y1="-26" x2="0" y2="26" />
+      <line x1="-22.5" y1="-13" x2="22.5" y2="13" />
+      <line x1="-22.5" y1="13" x2="22.5" y2="-13" />
+      <path d="M-5,-20 L0,-15 L5,-20 M-5,20 L0,15 L5,20" />
+      <path d="M-19,-6 L-13,-7.5 L-14,-14 M19,6 L13,7.5 L14,14" />
+      <path d="M-14,14 L-13,7.5 L-19,6 M14,-14 L13,-7.5 L19,-6" />
+    </g>
+  </svg>
+
+  <!-- Canvas a pantalla completa: nieve cayendo suavemente y estrellas titilantes -->
+  <canvas id="festive-canvas" aria-hidden="true"></canvas>
+
+  <!-- CONTENEDOR PRINCIPAL AL 100% DE LA PANTALLA -->
+  <div class="page-wrapper">
+    <!-- CONTENIDO CENTRAL -->
+    <main class="main-content">
+
+      <!-- COLUMNA IZQUIERDA -->
+      <section class="left-col">
+        <!-- Encabezado superior: PRÓXIMAMENTE -->
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span class="eyebrow-text">
+            UNA NUEVA ETAPA
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-line hero-line-1">SIDPA evoluciona a</span>
+          <span class="hero-line hero-line-2">DAREC</span>
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="hero-subtitle">
+          Con <span class="gold-brand">DAREC</span>, una gestión
+          <strong>más ágil y conectada</strong> para cada regional.
+        </p>
+
+        <!-- Barra de progreso verde al 65% -->
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-label">
+              DE SIDPA A DAREC
+            </span>
+            <span id="progress-text" class="progress-percent">
+              0%
+            </span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuenow="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-label="Progreso de evolución de SIDPA a DAREC"
+          >
+            <div id="progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: Sistema Orbital Interactivo DAREC -->
+      <section id="right-col" class="right-col">
+        <div id="orbital-stage" class="orbital-stage" aria-label="Sistema orbital de módulos de DAREC">
+          <!-- Aura radial azul -->
+          <div class="orbital-aura" aria-hidden="true"></div>
+
+          <!-- 3 Órbitas concéntricas punteadas giratorias -->
+          <div class="orbit-ring orbit-ring-1" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-2" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-3" aria-hidden="true"></div>
+
+          <!-- Núcleo Central DAREC -->
+          <div class="core-planet">
+            <div class="core-planet-arc" aria-hidden="true"></div>
+            <span class="core-hat" aria-hidden="true"></span>
+            <div class="core-planet-inner">
+              <span class="core-name">
+                DAREC
+              </span>
+            </div>
+          </div>
+
+          <!-- 1. Asistencia Integral — Arriba del núcleo (estrella dorada) -->
+          <button type="button" class="orbit-node is-vertical" data-module="Asistencia Integral" data-description="La atención integral, conectada con el resto de la gestión." aria-pressed="false">
+            <span class="node-pill">Asistencia Integral</span>
+            <span class="star-dot gold" style="--twinkle-duration: 2.1s; --twinkle-delay: 0.1s;"></span>
+          </button>
+
+          <!-- 2. Casos — Arriba derecha (estrella azul) -->
+          <button type="button" class="orbit-node" data-module="Casos" data-description="La información de los casos, dentro de una misma plataforma." aria-pressed="false">
+            <span class="star-dot blue" style="--twinkle-duration: 2.8s; --twinkle-delay: 0.9s;"></span>
+            <span class="node-pill">Casos</span>
+          </button>
+
+          <!-- 3. Operaciones — Derecha media (estrella azul) -->
+          <button type="button" class="orbit-node" data-module="Operaciones" data-description="La gestión operativa como parte de un sistema conectado." aria-pressed="false">
+            <span class="star-dot blue" style="--twinkle-duration: 1.9s; --twinkle-delay: 0.4s;"></span>
+            <span class="node-pill">Opera<wbr>ciones</span>
+          </button>
+
+          <!-- 4. Jurídica — Abajo derecha (estrella dorada) -->
+          <button type="button" class="orbit-node" data-module="Jurídica" data-description="El componente jurídico, integrado en un mismo entorno." aria-pressed="false">
+            <span class="star-dot gold" style="--twinkle-duration: 2.6s; --twinkle-delay: 1.3s;"></span>
+            <span class="node-pill">Jurídica</span>
+          </button>
+
+          <!-- 5. Gestión Documental — Abajo derecha-centro (estrella azul) -->
+          <button type="button" class="orbit-node is-vertical" data-module="Gestión Documental" data-description="La gestión documental como parte del ecosistema DAREC." aria-pressed="false">
+            <span class="star-dot blue" style="--twinkle-duration: 3.1s; --twinkle-delay: 0.6s;"></span>
+            <span class="node-pill">Gestión Documental</span>
+          </button>
+
+          <!-- 6. Evaluaciones — Abajo izquierda-centro (estrella azul) -->
+          <button type="button" class="orbit-node is-vertical" data-module="Evaluaciones" data-description="El componente de evaluaciones, conectado con la gestión." aria-pressed="false">
+            <span class="star-dot blue" style="--twinkle-duration: 2.3s; --twinkle-delay: 1.6s;"></span>
+            <span class="node-pill">Evalua<wbr>ciones</span>
+          </button>
+
+          <!-- 7. Gastos Reservados — Abajo izquierda (estrella dorada) -->
+          <button type="button" class="orbit-node" data-module="Gastos Reservados" data-description="La gestión de gastos reservados en un entorno integrado." aria-pressed="false">
+            <span class="node-pill">Gastos Reservados</span>
+            <span class="star-dot gold" style="--twinkle-duration: 2.0s; --twinkle-delay: 1.1s;"></span>
+          </button>
+
+          <!-- 8. Administrativa — Izquierda media (estrella azul) -->
+          <button type="button" class="orbit-node" data-module="Administrativa" data-description="La gestión administrativa, parte de una misma plataforma." aria-pressed="false">
+            <span class="node-pill">Adminis<wbr>trativa</span>
+            <span class="star-dot blue" style="--twinkle-duration: 3.0s; --twinkle-delay: 0.2s;"></span>
+          </button>
+
+          <!-- 9. Gerencial — Arriba izquierda (estrella azul) -->
+          <button type="button" class="orbit-node" data-module="Gerencial" data-description="El componente gerencial dentro de una gestión conectada." aria-pressed="false">
+            <span class="node-pill">Gerencial</span>
+            <span class="star-dot blue" style="--twinkle-duration: 2.5s; --twinkle-delay: 1.4s;"></span>
+          </button>
+        </div>
+        <div class="module-detail" role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="module-title">9 módulos. Una sola plataforma.</h2>
+          <p id="module-description">Selecciona un módulo y descubre cómo se conecta.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+      <p class="footer-copy">
+        Dirección de Protección y Asistencia
+        <span>Soporte de Sistemas · Feliz Navidad</span>
+      </p>
+
+      <!-- Tarjeta blanca con el logo oficial de la Fiscalía General de la Nación -->
+      <div class="fiscalia-badge" title="Fiscalía General de la Nación">
+        <img
+          id="fiscalia-img"
+          src="https://cdnwordpresstest-f0ekdgevcngegudb.z01.azurefd.net/es/wp-content/uploads/2021/11/logo-fiscalia-797x1024.png"
+          alt="Fiscalía General de la Nación"
+          class="fiscalia-logo"
+          loading="lazy"
+        />
+        <!-- Respaldo SVG automático si la URL externa falla -->
+        <svg
+          id="fiscalia-fallback"
+          class="fiscalia-logo hidden"
+          viewBox="0 0 120 154"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Fiscalía General de la Nación"
+        >
+          <rect x="8" y="6" width="104" height="104" rx="4" fill="#1e429b" />
+          <path
+            d="M36 30 H54 C56 30 56 26 54 24 A9 9 0 1 1 66 24 C64 26 64 30 66 30 H84 V48 C84 50 80 50 78 48 A9 9 0 1 0 78 68 C80 66 84 66 84 68 V86 H66 C64 86 64 90 66 92 A9 9 0 1 1 54 92 C56 90 56 86 54 86 H36 V68 C36 66 40 66 42 68 A9 9 0 1 0 42 48 C40 50 36 50 36 48 Z"
+            fill="#ffc80b"
+          />
+          <text
+            x="60"
+            y="130"
+            text-anchor="middle"
+            fill="#d91a21"
+            font-family="Georgia, serif"
+            font-weight="700"
+            font-size="18"
+            letter-spacing="1"
+          >
+            FISCALÍA
+          </text>
+          <rect x="8" y="136" width="104" height="12" rx="2" fill="#d91a21" />
+          <text
+            x="60"
+            y="144.8"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="Inter, sans-serif"
+            font-weight="700"
+            font-size="6.8"
+            letter-spacing="0.5"
+          >
+            GENERAL DE LA NACIÓN
+          </text>
+        </svg>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript: Guirnalda, estrellas, progreso e interactividad de los módulos -->
+  <script>
+    (function () {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const motionToggle = document.getElementById('motion-toggle');
+      const motionListeners = [];
+      let userPaused = false;
+
+      function motionAllowed() {
+        return !userPaused && !reducedMotion.matches && !document.hidden;
+      }
+
+      function syncMotion() {
+        document.body.classList.toggle('motion-paused', !motionAllowed());
+        const label = reducedMotion.matches
+          ? 'Animaciones reducidas por tu dispositivo'
+          : userPaused ? 'Reanudar animaciones' : 'Pausar animaciones';
+        motionToggle.setAttribute('aria-label', label);
+        motionToggle.setAttribute('title', label);
+        motionToggle.setAttribute('aria-pressed', String(userPaused));
+        motionToggle.disabled = reducedMotion.matches;
+        motionToggle.querySelector('path').setAttribute('d',
+          userPaused || reducedMotion.matches ? 'M8 5l11 7-11 7Z' : 'M8 5v14M16 5v14');
+        if (!motionAllowed()) {
+          // Pausar no debe dejar la revelación a medio aparecer.
+          document.getAnimations().forEach((animation) => {
+            if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
+          });
+        }
+        motionListeners.forEach((listener) => listener());
+      }
+
+      motionToggle.addEventListener('click', () => {
+        userPaused = !userPaused;
+        syncMotion();
+      });
+      reducedMotion.addEventListener('change', syncMotion);
+      document.addEventListener('visibilitychange', syncMotion);
+
+      function createSvgEl(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [key, val] of Object.entries(attrs)) {
+          el.setAttribute(key, String(val));
+        }
+        return el;
+      }
+
+      // 1. Guirnalda navideña dinámica adaptada a escritorio y móvil con bombillas grandes y halo proyectado
+      const garlandSvg = document.getElementById('garland-svg');
+      const bulbPalette = [
+        { id: 'red', hex: '#ff3b3b' },
+        { id: 'green', hex: '#22e56b' },
+        { id: 'gold', hex: '#ffd23f' },
+        { id: 'sky', hex: '#38b6ff' },
+        { id: 'pink', hex: '#ff4fa3' },
+        { id: 'warm', hex: '#fff6d6' },
+      ];
+
+      function buildGarland() {
+        if (!garlandSvg) return;
+
+        const w = window.innerWidth;
+        const isMobile = w <= 760;
+        const h = garlandSvg.getBoundingClientRect().height;
+
+        garlandSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        garlandSvg.innerHTML = '';
+
+        // Definir gradientes radiales de proyección luminosa para cada color
+        const defs = createSvgEl('defs', {});
+        bulbPalette.forEach((c) => {
+          const grad = createSvgEl('radialGradient', {
+            id: `halo-${c.id}`,
+            cx: '50%',
+            cy: '45%',
+            r: '50%',
+          });
+          grad.appendChild(createSvgEl('stop', { offset: '0%', 'stop-color': c.hex, 'stop-opacity': '0.85' }));
+          grad.appendChild(createSvgEl('stop', { offset: '42%', 'stop-color': c.hex, 'stop-opacity': '0.32' }));
+          grad.appendChild(createSvgEl('stop', { offset: '100%', 'stop-color': c.hex, 'stop-opacity': '0' }));
+          defs.appendChild(grad);
+        });
+        garlandSvg.appendChild(defs);
+
+        // Calcular arcos del cable según el ancho real de pantalla
+        const targetArcSpan = isMobile ? 175 : 260;
+        const arcCount = Math.max(2, Math.round(w / targetArcSpan));
+        const arcSpan = w / arcCount;
+        const topY = isMobile ? 5 : 6;
+        const dipY = Math.min(h * .45, 42);
+
+        let pathD = `M -4,${topY}`;
+        for (let i = 0; i < arcCount; i++) {
+          const xStart = i * arcSpan;
+          const xMid = xStart + arcSpan / 2;
+          const xEnd = i === arcCount - 1 ? w + 4 : (i + 1) * arcSpan;
+          pathD += ` Q ${xMid.toFixed(1)},${dipY} ${xEnd.toFixed(1)},${topY}`;
+        }
+
+        const wirePath = createSvgEl('path', {
+          d: pathD,
+          fill: 'none',
+          stroke: '#163826',
+          'stroke-width': isMobile ? '2.6' : '3',
+          'stroke-linecap': 'round',
+        });
+        garlandSvg.appendChild(wirePath);
+
+        // Colocar bombillas grandes a lo largo del cable
+        const bulbsGroup = createSvgEl('g', {});
+        const totalLength = wirePath.getTotalLength();
+        const bulbSpacing = isMobile ? 42 : 52;
+        const bulbCount = Math.max(7, Math.floor(totalLength / bulbSpacing));
+
+        const bulbW = isMobile ? 5.6 : 6.8;
+        const bulbH = isMobile ? 10 : 12;
+        const haloR = isMobile ? 30 : 40;
+
+        for (let i = 1; i <= bulbCount; i++) {
+          const pt = wirePath.getPointAtLength((totalLength / (bulbCount + 1)) * i);
+          const colorObj = bulbPalette[(i - 1) % bulbPalette.length];
+          const dur = (1.8 + ((i * 7) % 13) * 0.16).toFixed(2) + 's';
+          const delay = (((i * 5) % 11) * 0.24).toFixed(2) + 's';
+
+          const g = createSvgEl('g', {
+            transform: `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`,
+            class: 'garland-bulb-group',
+          });
+          g.style.setProperty('--bulb-dur', dur);
+          g.style.setProperty('--bulb-delay', delay);
+
+          // Halo radial proyectando luz hacia abajo sobre el fondo
+          const halo = createSvgEl('circle', {
+            cx: '0',
+            cy: String(bulbH + 7),
+            r: String(haloR),
+            fill: `url(#halo-${colorObj.id})`,
+          });
+          g.appendChild(halo);
+
+          // Casquillo oscuro
+          const socket = createSvgEl('rect', {
+            x: String(-bulbW * 0.52),
+            y: '0',
+            width: String(bulbW * 1.04),
+            height: isMobile ? '6' : '7',
+            rx: '1.5',
+            fill: '#1b3628',
+            stroke: '#0d1f16',
+            'stroke-width': '0.6',
+          });
+          g.appendChild(socket);
+
+          // Cuerpo clásico de bombilla grande
+          const bulbBody = createSvgEl('ellipse', {
+            cx: '0',
+            cy: String(isMobile ? 14 : 16.5),
+            rx: String(bulbW),
+            ry: String(bulbH),
+            fill: colorObj.hex,
+          });
+          g.appendChild(bulbBody);
+
+          // Núcleo luminoso interno
+          const innerCore = createSvgEl('ellipse', {
+            cx: '0',
+            cy: String(isMobile ? 13 : 15),
+            rx: String(bulbW * 0.45),
+            ry: String(bulbH * 0.5),
+            fill: '#ffffff',
+            opacity: '0.82',
+          });
+          g.appendChild(innerCore);
+
+          // Reflejo especular lateral
+          const specular = createSvgEl('ellipse', {
+            cx: String(-bulbW * 0.32),
+            cy: String(isMobile ? 11 : 12.5),
+            rx: '1.3',
+            ry: '3.2',
+            fill: '#ffffff',
+            opacity: '0.7',
+          });
+          g.appendChild(specular);
+
+          bulbsGroup.appendChild(g);
+        }
+
+        garlandSvg.appendChild(bulbsGroup);
+      }
+
+      // 2. Canvas: Estrellas titilantes + Nieve cayendo suavemente
+      const canvas = document.getElementById('festive-canvas');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let snowflakes = [];
+        let sceneFrame;
+
+        function initParticles() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+
+          const starCount = Math.min(Math.floor((w * h) / 11500), 130);
+          stars = Array.from({ length: starCount }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.4 + 0.35,
+            baseAlpha: Math.random() * 0.5 + 0.16,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.018 + 0.006,
+            tint: Math.random() > 0.8 ? '247, 201, 72' : '186, 218, 255',
+          }));
+
+          const snowCount = Math.min(Math.floor((w * h) / 16500), 88);
+          snowflakes = Array.from({ length: snowCount }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 2.2 + 0.8,
+            vy: Math.random() * 0.72 + 0.28,
+            vx: (Math.random() - 0.5) * 0.35,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.015 + 0.008,
+            alpha: Math.random() * 0.55 + 0.25,
+          }));
+        }
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          initParticles();
+          if (!motionAllowed()) renderScene();
+        }
+
+        function renderScene() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          ctx.clearRect(0, 0, w, h);
+
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            s.phase += s.speed;
+            const alpha = Math.max(0.05, Math.min(1, s.baseAlpha + Math.sin(s.phase) * 0.22));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${s.tint}, ${alpha})`;
+            ctx.fill();
+          }
+
+          for (let i = 0; i < snowflakes.length; i++) {
+            const f = snowflakes[i];
+            f.swayPhase += f.swaySpeed;
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.swayPhase) * 0.28;
+
+            if (f.y > h + 6) {
+              f.y = -6;
+              f.x = Math.random() * w;
+            }
+            if (f.x > w + 6) f.x = -6;
+            if (f.x < -6) f.x = w + 6;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(230, 244, 255, ${f.alpha})`;
+            ctx.fill();
+          }
+
+          if (motionAllowed()) sceneFrame = requestAnimationFrame(renderScene);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        motionListeners.push(() => {
+          cancelAnimationFrame(sceneFrame);
+          renderScene();
+        });
+        resizeCanvas();
+        renderScene();
+      }
+
+      // 3. Animación de la barra de progreso verde desde 0% hasta 65%
+      const progressBar = document.getElementById('progress-bar');
+      const progressText = document.getElementById('progress-text');
+      const progressTrack = document.querySelector('.progress-track');
+      const targetPercent = 65;
+
+      if (progressBar && progressText) {
+        if (reducedMotion.matches) {
+          progressBar.style.width = targetPercent + '%';
+          progressText.textContent = targetPercent + '%';
+          progressTrack.setAttribute('aria-valuenow', String(targetPercent));
+        } else {
+          setTimeout(() => {
+            requestAnimationFrame(() => {
+              progressBar.style.width = targetPercent + '%';
+            });
+
+            const duration = 1550;
+            const startTime = performance.now();
+
+            function updateCounter(now) {
+              const elapsed = now - startTime;
+              const progress = !motionAllowed() ? 1 : Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const value = Math.round(eased * targetPercent);
+              progressText.textContent = value + '%';
+              progressTrack.setAttribute('aria-valuenow', String(value));
+
+              if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+              }
+            }
+
+            requestAnimationFrame(updateCounter);
+          }, 240);
+        }
+      }
+
+      // 4. Interactividad al hacer clic o tocar los nodos orbitales
+      const nodes = document.querySelectorAll('.orbit-node');
+      const moduleTitle = document.getElementById('module-title');
+      const moduleDescription = document.getElementById('module-description');
+      nodes.forEach((node, index) => {
+        node.style.setProperty('--module-order', index);
+        node.setAttribute('aria-label', node.dataset.module);
+        node.addEventListener('click', () => {
+          const isActive = node.classList.contains('active');
+          nodes.forEach((n) => {
+            n.classList.remove('active');
+            n.setAttribute('aria-pressed', 'false');
+          });
+          if (!isActive) {
+            node.classList.add('active');
+            node.setAttribute('aria-pressed', 'true');
+          }
+          moduleTitle.textContent = isActive ? '9 módulos. Una sola plataforma.' : node.dataset.module;
+          moduleDescription.textContent = isActive
+            ? 'Selecciona un módulo y descubre cómo se conecta.'
+            : node.dataset.description;
+          syncOrbitState();
+        });
+      });
+
+      const stage = document.querySelector('.orbital-stage');
+      const compactLayout = window.matchMedia('(max-width: 1199px), (max-height: 650px)');
+      let orbitAnimations = [];
+      let pointerInOrbit = false;
+
+      function syncOrbitState() {
+        const exploring = pointerInOrbit || stage.contains(document.activeElement)
+          || stage.querySelector('.active') !== null;
+        orbitAnimations.forEach((animation) => {
+          if (motionAllowed() && !exploring) animation.play();
+          else animation.pause();
+        });
+      }
+
+      function buildOrbit() {
+        const elapsed = orbitAnimations[0]?.currentTime || 0;
+        orbitAnimations.forEach((animation) => animation.cancel());
+        orbitAnimations = [];
+        stage.classList.remove('is-orbiting');
+        if (compactLayout.matches || reducedMotion.matches) return;
+
+        const maxWidth = Math.max(...Array.from(nodes, (node) => node.offsetWidth));
+        const maxHeight = Math.max(...Array.from(nodes, (node) => node.offsetHeight));
+        const radiusX = (stage.clientWidth - maxWidth) / 2 - 12;
+        const radiusY = (stage.clientHeight - maxHeight) / 2 - 24;
+        stage.style.setProperty('--orbit-width', `${radiusX * 2}px`);
+        stage.style.setProperty('--orbit-height', `${radiusY * 2}px`);
+        stage.classList.add('is-orbiting');
+
+        nodes.forEach((node, index) => {
+          const frames = Array.from({ length: 181 }, (_, step) => {
+            const angle = -Math.PI / 2 + index * Math.PI * 2 / nodes.length + step * Math.PI / 90;
+            const x = (Math.cos(angle) * radiusX).toFixed(3);
+            const y = (Math.sin(angle) * radiusY).toFixed(3);
+            return { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))` };
+          });
+          const animation = node.animate(frames, {
+            duration: 105000,
+            iterations: Infinity,
+            easing: 'linear',
+          });
+          animation.currentTime = elapsed;
+          orbitAnimations.push(animation);
+        });
+        syncOrbitState();
+      }
+
+      stage.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        pointerInOrbit = true;
+        syncOrbitState();
+      });
+      stage.addEventListener('pointerleave', () => {
+        pointerInOrbit = false;
+        syncOrbitState();
+      });
+      stage.addEventListener('focusin', syncOrbitState);
+      stage.addEventListener('focusout', () => queueMicrotask(syncOrbitState));
+      motionListeners.push(() => {
+        if (reducedMotion.matches || !stage.classList.contains('is-orbiting')) buildOrbit();
+        else syncOrbitState();
+      });
+      new ResizeObserver(buildOrbit).observe(stage);
+      document.fonts.ready.then(buildOrbit);
+
+      // 5. Respaldo SVG automático para el logo oficial de la Fiscalía
+      const fiscaliaImg = document.getElementById('fiscalia-img');
+      const fiscaliaFallback = document.getElementById('fiscalia-fallback');
+
+      if (fiscaliaImg && fiscaliaFallback) {
+        fiscaliaImg.addEventListener('error', () => {
+          fiscaliaImg.classList.add('hidden');
+          fiscaliaFallback.classList.remove('hidden');
+        });
+      }
+
+      // Recalcular las luces cuando cambia la orientación o el tamaño de pantalla.
+      let resizeTimer = null;
+      function handleResize() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          buildGarland();
+          syncMotion();
+        }, 120);
+      }
+
+      window.addEventListener('resize', handleResize);
+      window.addEventListener('orientationchange', handleResize);
+      window.addEventListener('DOMContentLoaded', buildGarland);
+      window.addEventListener('load', buildGarland);
+
+      buildGarland();
+    })();
+  </script>
+</body>
+</html>
